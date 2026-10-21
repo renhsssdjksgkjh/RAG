@@ -1,0 +1,104 @@
+# ============================================================
+# shopkeeper_brain
+# 原则：源码、requirements.txt、前端静态页面必须提交；
+#       密钥、虚拟环境、缓存、运行时生成的数据一律不提交。
+# ============================================================
+
+# ---------- 1. 密钥与环境变量（最重要） ----------
+# knowledge/.env 含 DASHSCOPE_API_KEY、MINERU_API_TOKEN、
+# MinIO / MongoDB 账号密码等，严禁入库
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+
+# ---------- 2. Python 虚拟环境 ----------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------- 3. Python 缓存 / 构建产物 ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.installed.cfg
+*.egg
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.pyre/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ---------- 4. IDE / 编辑器 ----------
+# .vscode/settings.json 中写死了本机解释器绝对路径，不具通用性
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---------- 5. 项目运行时数据 ----------
+# 上传文件与解析中间结果（Mineru 输出、切片、图片等），体积大且可重新生成
+knowledge/temp_data/
+knowledge/processor/import_process/temp_dir/
+outputs/
+mineru_cache/
+.mineru/
+tmp/
+temp/
+logs/
+*.log
+
+# ---------- 6. 本地缓存 ----------
+.langchain/
+langchain.db/
+*.langchain.*
+.cache/
+.huggingface/
+modelscope/
+
+# ---------- 7. 本地模型权重（体积大，不入库） ----------
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# ---------- 8. 本地数据库 / 服务数据 ----------
+milvus/
+.milvus/
+minio_data/
+.minio/
+snapshots/
+backups/
+*.db
+*.sqlite
+*.sqlite3
+
+# ---------- 9. 本机安装记录 ----------
+# pip 安装全过程日志，含本机绝对路径，无版本管理价值
+knowledge/download-lib.txt
+
+# ---------- 10. 其他 ----------
+.jbeval/
+.ipynb_checkpoints/
+docker-compose.override.yml
+
+# ---------- 11. 操作系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.orig
+*.rej
+*.bak
